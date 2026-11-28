@@ -1,0 +1,53 @@
+{
+  "accueil": {
+    "brand": "SHANGO Lumière",
+    "title": "L'école de référence Afro-latine à Cotonou",
+    "dances": "Salsa - Urban Kiz - Kizomba - Konpa - Bachata - Semba - Cha-Cha",
+    "signature": "Là où la nuit prend feu",
+    "video": "assets/videos/accueil.mp4"
+  },
+  "galerie": {
+    "title": "Nos moments forts",
+    "description": "Revivez l’énergie SHANGO en images.",
+    "images": [
+      "assets/images/galerie/galerie-1.jpg",
+      "assets/images/galerie/galerie-2.jpg",
+      "assets/images/galerie/galerie-3.jpg",
+      "assets/images/galerie/galerie-4.jpg"
+    ]
+  },
+  "staff": {
+    "title": "Notre Staff",
+    "description": "Une équipe passionnée à votre service qui vous accompagne sur la piste.",
+    "members": [
+      { "name": "Nom Prénom", "role": "Rôle", "photo": "assets/images/staff/staff-1.jpg" },
+      { "name": "Nom Prénom", "role": "Rôle", "photo": "assets/images/staff/staff-2.jpg" },
+      { "name": "Nom Prénom", "role": "Rôle", "photo": "assets/images/staff/staff-3.jpg" },
+      { "name": "Nom Prénom", "role": "Rôle", "photo": "assets/images/staff/staff-4.jpg" }
+    ]
+  },
+  "bidaf": {
+    "smallTitle": "BIDAF - SHANGO",
+    "title": "Benin International Dance Festival",
+    "dateText": "29 Mars au 04 Avril 2027",
+    "start": "2027-03-29T00:00:00+01:00",
+    "end": "2027-04-04T23:59:59+01:00",
+    "beforeText": "13e édition terminée - 14e édition à venir.",
+    "duringText": "14e édition en cours",
+    "afterLine1": "14e édition terminée",
+    "afterLine2": "15e édition à venir",
+    "billetterie": "Billetterie et réservation disponibles dès janvier.",
+    "video": "assets/videos/bidaf.mp4"
+  },
+  "soirees": {
+    "title": "Soirées Nomades",
+    "description": "Rencontres • Musique • Culture • Ville • Réseautage • Nightlife",
+    "items": [
+      { "title": "Bientôt", "photo": "assets/images/soirees/soiree-1.jpg" },
+      { "title": "Bientôt", "photo": "assets/images/soirees/soiree-2.jpg" }
+    ]
+  },
+  "site": {
+    "logo": "assets/logo/logo-shango.jpg"
+  }
+}

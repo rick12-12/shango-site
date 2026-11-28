@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - SHANGO</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-wrap">
+    <header class="admin-header">
+      <h1>Admin SHANGO</h1>
+      <p>Modifie le contenu puis publie. Les visiteurs verront les changements.</p>
+    </header>
+
+    <section id="login-box" class="card">
+      <h2>Connexion</h2>
+      <label>Mot de passe admin<input id="password" type="password" autocomplete="current-password"></label>
+      <div class="actions"><button id="login-btn" class="btn">Se connecter</button></div>
+      <p id="login-msg" class="msg"></p>
+    </section>
+
+    <form id="admin-form" class="hidden">
+      <div class="actions sticky">
+        <button type="button" id="reload-btn" class="btn btn-light">Recharger</button>
+        <button type="button" id="preview-btn" class="btn btn-light">Aperçu</button>
+        <button type="submit" class="btn">Publier les modifications</button>
+        <span id="save-msg" class="msg"></span>
+      </div>
+      <p class="msg">Vidéos MP4 : préfère des fichiers légers (compressés). Les très gros uploads peuvent échouer via la Function Netlify.</p>
+
+      <section class="card">
+        <h2>Accueil</h2>
+        <label>Marque<input name="accueil.brand"></label>
+        <label>Titre<input name="accueil.title"></label>
+        <label>Danses<input name="accueil.dances"></label>
+        <label>Signature<input name="accueil.signature"></label>
+        <label>Vidéo accueil<input name="accueil.video"></label>
+        <label>Uploader vidéo accueil<input type="file" data-upload="accueil.video" accept="video/*"></label>
+      </section>
+
+      <section class="card">
+        <h2>Site / Logo</h2>
+        <label>Logo<input name="site.logo"></label>
+        <label>Uploader logo<input type="file" data-upload="site.logo" accept="image/*"></label>
+      </section>
+
+      <section class="card">
+        <h2>Galerie</h2>
+        <label>Titre<input name="galerie.title"></label>
+        <label>Description<input name="galerie.description"></label>
+        <div class="grid2">
+          <div><label>Image 1<input name="galerie.images.0"></label><input type="file" data-upload="galerie.images.0" accept="image/*"></div>
+          <div><label>Image 2<input name="galerie.images.1"></label><input type="file" data-upload="galerie.images.1" accept="image/*"></div>
+          <div><label>Image 3<input name="galerie.images.2"></label><input type="file" data-upload="galerie.images.2" accept="image/*"></div>
+          <div><label>Image 4<input name="galerie.images.3"></label><input type="file" data-upload="galerie.images.3" accept="image/*"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Staff</h2>
+        <div id="staff-fields" class="stack"></div>
+      </section>
+
+      <section class="card">
+        <h2>BIDAF</h2>
+        <label>Petit titre<input name="bidaf.smallTitle"></label>
+        <label>Grand titre<input name="bidaf.title"></label>
+        <label>Texte date<input name="bidaf.dateText"></label>
+        <div class="grid2">
+          <label>Début (ISO)<input name="bidaf.start" placeholder="2027-03-29T00:00:00+01:00"></label>
+          <label>Fin (ISO)<input name="bidaf.end" placeholder="2027-04-04T23:59:59+01:00"></label>
+        </div>
+        <label>Texte avant<input name="bidaf.beforeText"></label>
+        <label>Texte pendant<input name="bidaf.duringText"></label>
+        <div class="grid2">
+          <label>Après ligne 1<input name="bidaf.afterLine1"></label>
+          <label>Après ligne 2<input name="bidaf.afterLine2"></label>
+        </div>
+        <label>Billetterie<input name="bidaf.billetterie"></label>
+        <label>Vidéo BIDAF<input name="bidaf.video"></label>
+        <label>Uploader vidéo BIDAF<input type="file" data-upload="bidaf.video" accept="video/*"></label>
+      </section>
+
+      <section class="card">
+        <h2>Soirées</h2>
+        <label>Titre section<input name="soirees.title"></label>
+        <label>Description<input name="soirees.description"></label>
+        <div id="soirees-fields" class="stack"></div>
+      </section>
+    </form>
+  </div>
+  <script src="js/admin.js"></script>
+</body>
+</html>
