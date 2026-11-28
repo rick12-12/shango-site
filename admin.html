@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Shango Lumière</title>
+<style>
+  /* --- DESIGN : tu peux changer les couleurs ici --- */
+  body{font-family:Arial;background:#111;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0}
+  .box{background:#222;padding:25px;border-radius:12px;width:90%;max-width:360px;text-align:center}
+  input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none;box-sizing:border-box}
+  button{width:100%;padding:12px;background:#f5b301;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+  #erreur{color:#ff6b6b;display:none}
+  #panel{display:none}
+  a{color:#f5b301}
+</style>
+</head>
+<body>
+
+<!-- 1. FORMULAIRE DE CONNEXION -->
+<div class="box" id="loginBox">
+  <h2>SHANGO LUMIÈRE</h2>
+  <p>Connexion Admin</p>
+  <input id="user" placeholder="Nom d'utilisateur">
+  <input id="pass" type="password" placeholder="Mot de passe">
+  <button onclick="connexion()">Se connecter</button>
+  <p id="erreur"></p>
+</div>
+
+<!-- 2. PAGE APRES CONNEXION -->
+<div class="box" id="panel">
+  <h2>Bienvenue !</h2>
+  <p>Tu es connecté en admin.</p>
+  <p>Pour modifier le site :<br>
+  GitHub > shango-site > index.html > Edit</p>
+  <p><a href="/">Voir le site</a></p>
+  <button onclick="deconnexion()">Se déconnecter</button>
+</div>
+
+<script>
+// =================================================
+//  REGLAGES : C'EST ICI QUE TU MODIFIES TES IDENTIFIANTS
+//  Pour changer le mot de passe, demande-moi un nouveau code secret
+// =================================================
+const NOM_UTILISATEUR = "Shango LuBe";
+const MOT_DE_PASSE_SECRET = "04924075183acdf8d1cc8778efa77e8f54717186e1fc63d03d656e730204e1a5";
+const MAX_ESSAIS = 5; // Après 5 erreurs, on bloque 1 minute
+
+let essais = 0;
+
+// Transforme le mot de passe tapé en code secret pour comparer
+async function transformerEnSecret(motDePasse){
+  const code = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(motDePasse));
+  return Array.from(new Uint8Array(code)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+async function connexion(){
+  const nom = document.getElementById('user').value.trim();
+  const motDePasse = document.getElementById('pass').value;
+  const erreur = document.getElementById('erreur');
+
+  // Si déjà bloqué, on ne laisse pas essayer
+  if(essais >= MAX_ESSAIS){
+    erreur.style.display = "block";
+    erreur.textContent = "Trop d'essais. Attends 1 minute.";
+    return;
+  }
+
+  const secretTape = await transformerEnSecret(motDePasse);
+
+  if(nom === NOM_UTILISATEUR && secretTape === MOT_DE_PASSE_SECRET){
+    sessionStorage.setItem("shango_admin", "oui");
+    afficherPanel();
+  } else {
+    essais++;
+    erreur.style.display = "block";
+    erreur.textContent = "Nom ou mot de passe incorrect. Essai " + essais + "/" + MAX_ESSAIS;
+    if(essais >= MAX_ESSAIS){
+      setTimeout(()=>{ essais = 0; erreur.textContent = "Tu peux réessayer."; }, 60000);
+    }
+  }
+}
+
+function afficherPanel(){
+  document.getElementById('loginBox').style.display = "none";
+  document.getElementById('panel').style.display = "block";
+}
+
+function deconnexion(){
+  sessionStorage.removeItem("shango_admin");
+  location.reload();
+}
+
+// Si tu es déjà connecté, on ne redemande pas le mot de passe
+if(sessionStorage.getItem("shango_admin") === "oui"){
+  afficherPanel();
+}
+</script>
+</body>
+</html>
