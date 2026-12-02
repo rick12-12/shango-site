@@ -5,96 +5,168 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin - Shango Lumière</title>
 <style>
-  /* --- DESIGN : tu peux changer les couleurs ici --- */
-  body{font-family:Arial;background:#111;color:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0}
-  .box{background:#222;padding:25px;border-radius:12px;width:90%;max-width:360px;text-align:center}
-  input{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:none;box-sizing:border-box}
-  button{width:100%;padding:12px;background:#f5b301;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
-  #erreur{color:#ff6b6b;display:none}
-  #panel{display:none}
-  a{color:#f5b301}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#111;color:#fff}
+header{background:#000;padding:15px;text-align:center;border-bottom:3px solid #f5b301}
+header h1{color:#f5b301;margin:0;font-size:22px}
+.container{max-width:800px;margin:20px auto;padding:15px}
+.card{background:#1e1e1e;padding:18px;border-radius:12px;margin-bottom:18px}
+.card h2{color:#f5b301;font-size:18px;margin-top:0}
+label{display:block;margin:12px 0 5px;font-weight:bold}
+input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #444;background:#111;color:#fff;font-size:15px}
+textarea{min-height:80px}
+button{width:100%;padding:14px;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
+.btn-yellow{background:#f5b301;color:#000}
+.btn-green{background:#25D366;color:#fff}
+.btn-grey{background:#333;color:#fff}
+#loginCard{max-width:400px;margin:60px auto}
+.hidden{display:none}
+.preview img,.preview video{width:100%;border-radius:10px;margin-top:10px}
+.small{font-size:13px;color:#ccc}
+#output{width:100%;height:180px;background:#000;color:#7CFF7C;padding:10px;border-radius:8px}
 </style>
 </head>
 <body>
+<header><h1>SHANGO LUMIÈRE - ADMIN</h1></header>
 
-<!-- 1. FORMULAIRE DE CONNEXION -->
-<div class="box" id="loginBox">
-  <h2>SHANGO LUMIÈRE</h2>
-  <p>Connexion Admin</p>
-  <input id="user" placeholder="Nom d'utilisateur">
-  <input id="pass" type="password" placeholder="Mot de passe">
-  <button onclick="connexion()">Se connecter</button>
-  <p id="erreur"></p>
+<!-- CONNEXION -->
+<div class="container" id="loginBox">
+  <div class="card" id="loginCard">
+    <h2>Connexion Admin</h2>
+    <label>Nom d'utilisateur</label>
+    <input id="user" placeholder="Shango LuBe">
+    <label>Mot de passe</label>
+    <input id="pass" type="password" placeholder="Ton mot de passe">
+    <button class="btn-yellow" onclick="login()">Se connecter</button>
+    <p class="small" id="loginMsg"></p>
+  </div>
 </div>
 
-<!-- 2. PAGE APRES CONNEXION -->
-<div class="box" id="panel">
-  <h2>Bienvenue !</h2>
-  <p>Tu es connecté en admin.</p>
-  <p>Pour modifier le site :<br>
-  GitHub > shango-site > index.html > Edit</p>
-  <p><a href="/">Voir le site</a></p>
-  <button onclick="deconnexion()">Se déconnecter</button>
+<!-- PANNEAU ADMIN -->
+<div class="container hidden" id="adminBox">
+  <div class="card"><h2>👋 Bienvenue Shango LuBe</h2><p class="small">Modifie ici. Ensuite clique sur "Copier pour publier".</p></div>
+
+  <div class="card">
+    <h2>1. Vidéo Fond d'Accueil</h2>
+    <label>Colle le lien de la vidéo d'accueil (YouTube ou .mp4)</label>
+    <input id="videoAccueil" placeholder="Ex: https://.../video-accueil.mp4 ou lien YouTube">
+  </div>
+
+  <div class="card">
+    <h2>2. Vidéo Fond Bidaf</h2>
+    <label>Colle le lien de la vidéo Bidaf</label>
+    <input id="videoBidaf" placeholder="Ex: https://.../video-bidaf.mp4">
+  </div>
+
+  <div class="card">
+    <h2>3. Texte Galerie</h2>
+    <label>Titre de la galerie</label>
+    <input id="titreGalerie" placeholder="Ex: Nos moments forts">
+    <label>Petit texte sous le titre</label>
+    <input id="texteGalerie" placeholder="Ex: Revivez nos meilleurs moments...">
+  </div>
+
+  <div class="card">
+    <h2>4. Photos Galerie</h2>
+    <label>Colle les liens des photos, 1 photo par ligne</label>
+    <textarea id="photosGalerie" placeholder="https://.../photo1.jpg
+https://.../photo2.jpg
+https://.../photo3.jpg"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>5. Photo Soirée Nomade</h2>
+    <label>Colle le lien de la photo Soirée Nomade</label>
+    <input id="photoSoiree" placeholder="https://.../soiree-nomade.jpg">
+  </div>
+
+  <div class="card">
+    <h2>6. Date du Bidaf</h2>
+    <label>Nouvelle date du Bidaf</label>
+    <input id="dateBidaf" placeholder="Ex: 20 Décembre 2026 - Cotonou">
+  </div>
+
+  <button class="btn-yellow" onclick="apercu()">👀 VOIR L'APERÇU</button>
+
+  <div class="card preview hidden" id="previewCard">
+    <h2>Aperçu</h2>
+    <p><b>Vidéo Accueil :</b> <span id="pVideoAccueil"></span></p>
+    <p><b>Vidéo Bidaf :</b> <span id="pVideoBidaf"></span></p>
+    <p><b>Galerie :</b> <span id="pGalerie"></span></p>
+    <p><b>Date Bidaf :</b> <span id="pDate"></span></p>
+    <div id="pImages"></div>
+  </div>
+
+  <button class="btn-green" onclick="generer()">📋 COPIER POUR PUBLIER</button>
+  <div class="card">
+    <h2>Code à coller dans GitHub</h2>
+    <p class="small">1. Clique sur "Copier pour publier" 2. Va dans GitHub > shango-site > Crée un fichier <b>config.js</b> 3. Colle ce code 4. Commit changes</p>
+    <textarea id="output" readonly></textarea>
+  </div>
+
+  <button class="btn-grey" onclick="logout()">Se déconnecter</button>
+  <br><br>
+  <a href="index.html" style="color:#f5b301">← Retour voir le site</a>
 </div>
 
 <script>
-// =================================================
-//  REGLAGES : C'EST ICI QUE TU MODIFIES TES IDENTIFIANTS
-//  Pour changer le mot de passe, demande-moi un nouveau code secret
-// =================================================
-const NOM_UTILISATEUR = "Shango LuBe";
-const MOT_DE_PASSE_SECRET = "04924075183acdf8d1cc8778efa77e8f54717186e1fc63d03d656e730204e1a5";
-const MAX_ESSAIS = 5; // Après 5 erreurs, on bloque 1 minute
-
-let essais = 0;
-
-// Transforme le mot de passe tapé en code secret pour comparer
-async function transformerEnSecret(motDePasse){
-  const code = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(motDePasse));
-  return Array.from(new Uint8Array(code)).map(b => b.toString(16).padStart(2,'0')).join('');
-}
-
-async function connexion(){
-  const nom = document.getElementById('user').value.trim();
-  const motDePasse = document.getElementById('pass').value;
-  const erreur = document.getElementById('erreur');
-
-  // Si déjà bloqué, on ne laisse pas essayer
-  if(essais >= MAX_ESSAIS){
-    erreur.style.display = "block";
-    erreur.textContent = "Trop d'essais. Attends 1 minute.";
-    return;
-  }
-
-  const secretTape = await transformerEnSecret(motDePasse);
-
-  if(nom === NOM_UTILISATEUR && secretTape === MOT_DE_PASSE_SECRET){
-    sessionStorage.setItem("shango_admin", "oui");
-    afficherPanel();
+const MON_MOT_DE_PASSE = "Shango@180";
+function login(){
+  let u = document.getElementById('user').value.trim();
+  let p = document.getElementById('pass').value.trim();
+  if(u==="Shango LuBe" && p===MON_MOT_DE_PASSE){
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('adminBox').classList.remove('hidden');
+    charger();
   } else {
-    essais++;
-    erreur.style.display = "block";
-    erreur.textContent = "Nom ou mot de passe incorrect. Essai " + essais + "/" + MAX_ESSAIS;
-    if(essais >= MAX_ESSAIS){
-      setTimeout(()=>{ essais = 0; erreur.textContent = "Tu peux réessayer."; }, 60000);
-    }
+    document.getElementById('loginMsg').innerText = "Nom ou mot de passe incorrect.";
   }
 }
-
-function afficherPanel(){
-  document.getElementById('loginBox').style.display = "none";
-  document.getElementById('panel').style.display = "block";
+function charger(){
+  let s = JSON.parse(localStorage.getItem('shango_admin')||'{}');
+  if(s.videoAccueil) document.getElementById('videoAccueil').value=s.videoAccueil;
+  if(s.videoBidaf) document.getElementById('videoBidaf').value=s.videoBidaf;
+  if(s.titreGalerie) document.getElementById('titreGalerie').value=s.titreGalerie;
+  if(s.texteGalerie) document.getElementById('texteGalerie').value=s.texteGalerie;
+  if(s.photosGalerie) document.getElementById('photosGalerie').value=s.photosGalerie;
+  if(s.photoSoiree) document.getElementById('photoSoiree').value=s.photoSoiree;
+  if(s.dateBidaf) document.getElementById('dateBidaf').value=s.dateBidaf;
 }
-
-function deconnexion(){
-  sessionStorage.removeItem("shango_admin");
-  location.reload();
+function getData(){
+  return {
+    videoAccueil: document.getElementById('videoAccueil').value.trim(),
+    videoBidaf: document.getElementById('videoBidaf').value.trim(),
+    titreGalerie: document.getElementById('titreGalerie').value.trim(),
+    texteGalerie: document.getElementById('texteGalerie').value.trim(),
+    photosGalerie: document.getElementById('photosGalerie').value.trim(),
+    photoSoiree: document.getElementById('photoSoiree').value.trim(),
+    dateBidaf: document.getElementById('dateBidaf').value.trim()
+  };
 }
-
-// Si tu es déjà connecté, on ne redemande pas le mot de passe
-if(sessionStorage.getItem("shango_admin") === "oui"){
-  afficherPanel();
+function apercu(){
+  let d = getData();
+  localStorage.setItem('shango_admin', JSON.stringify(d));
+  document.getElementById('previewCard').classList.remove('hidden');
+  document.getElementById('pVideoAccueil').innerText = d.videoAccueil || "(vide)";
+  document.getElementById('pVideoBidaf').innerText = d.videoBidaf || "(vide)";
+  document.getElementById('pGalerie').innerText = d.titreGalerie + " - " + d.texteGalerie;
+  document.getElementById('pDate').innerText = d.dateBidaf;
+  let html = "";
+  if(d.photoSoiree) html += "<p>Photo Soirée Nomade :</p><img src='"+d.photoSoiree+"'>";
+  d.photosGalerie.split('\n').forEach(function(l){ if(l.trim()) html += "<img src='"+l.trim()+"'>"; });
+  document.getElementById('pImages').innerHTML = html;
+  alert("Aperçu mis à jour en bas !");
 }
+function generer(){
+  let d = getData();
+  localStorage.setItem('shango_admin', JSON.stringify(d));
+  let photos = d.photosGalerie.split('\n').map(function(x){return x.trim()}).filter(function(x){return x});
+  let code = "window.SHANGO_CONFIG = " + JSON.stringify({...d, photosGalerieListe: photos}, null, 2) + ";";
+  document.getElementById('output').value = code;
+  navigator.clipboard.writeText(code);
+  alert("Copié ! Maintenant va dans GitHub, crée le fichier config.js et colle-le.");
+}
+function logout(){ location.reload(); }
 </script>
 </body>
 </html>
